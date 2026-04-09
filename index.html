@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>1 Year Of Friendship 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+background:linear-gradient(270deg,#ff4e8a,#ff9a9e,#fad0c4,#ffdde1);
+background-size:600% 600%;
+animation:gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* PAGE */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+padding:20px;
+}
+
+.hidden{
+opacity:0;
+transform:scale(.8);
+pointer-events:none;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(25px);
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,0.2);
+box-shadow:
+0 0 20px rgba(255,255,255,0.3),
+0 0 40px rgba(255,78,138,0.3),
+inset 0 0 10px rgba(255,255,255,0.3);
+text-align:center;
+max-width:600px;
+width:100%;
+}
+
+.title{
+font-size:40px;
+text-shadow:0 0 10px #fff,0 0 20px #ff4e8a,0 0 40px #ff4e8a;
+}
+
+/* BUTTON */
+.btn{
+margin-top:20px;
+padding:14px 35px;
+border-radius:50px;
+border:none;
+background:linear-gradient(45deg,#ff4e8a,#ff9a9e);
+color:white;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 15px #ff4e8a;
+transition:.3s;
+}
+.btn:hover{transform:scale(1.1);}
+
+/* GALLERY */
+.gallery{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+}
+.gallery img{
+width:140px;
+height:180px;
+border-radius:20px;
+object-fit:cover;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+transition:.5s;
+}
+.gallery img:hover{transform:scale(1.1);}
+
+/* MESSAGE */
+#message{
+margin-top:20px;
+font-size:18px;
+line-height:1.6;
+white-space:pre-line;
+}
+
+/* SURPRISE */
+.surprise-box{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+margin-top:20px;
+animation:pop 0.8s ease;
+}
+.surprise-img{
+width:250px;
+max-width:90%;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+transition:0.4s;
+}
+.surprise-img:hover{
+transform:scale(1.1) rotate(2deg);
+}
+
+.fun-text{
+font-size:20px;
+font-weight:bold;
+text-shadow:0 0 10px #ff4e8a;
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+margin-top:15px;
+padding:10px 25px;
+border-radius:30px;
+border:none;
+background:#fff;
+color:#ff4e8a;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 10px #fff;
+transition:.3s;
+}
+.music-btn:hover{
+transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+position:fixed;
+bottom:0;
+width:100%;
+text-align:center;
+padding:10px;
+font-size:14px;
+background:rgba(0,0,0,0.3);
+backdrop-filter:blur(10px);
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.title{font-size:30px;}
+.surprise-img{width:180px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<div class="card">
+<h1 class="title">mera baccha Aishwarya 💖</h1>
+<p>Something special for you ✨</p>
+<button class="btn" onclick="next(1)">Start Journey 💌</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+<div class="card">
+<h1 class="title">Our Memories 📸</h1>
+<div class="gallery">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaiNwdGENJW8Cx4vqTqMDKYiRtPKcY2nwRvg&s">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQ8bkdHy5Bdmxz3IEd92QHWcfNbOHgXPoueg&s">
+</div>
+<button class="btn" onclick="next(2)">Next →</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+<div class="card">
+<h1 class="title">A Message For You 💌</h1>
+<p id="message"></p>
+<button class="btn" onclick="next(3)">Final Surprise 🎁</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+<div class="card">
+<h1 class="title">Surprise 😂</h1>
+
+<div class="surprise-box">
+<img src="https://media.tenor.com/0rKL5dtMPkgAAAAe/monkey.png" class="surprise-img">
+<p class="fun-text">Gotcha 😜</p>
+
+<button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+Play Music 🎵
+</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" src="aish.mpeg" loop></audio>
+
+<!-- FOOTER -->
+<footer>
+Website Owner ❤️ hn_hacker12
+</footer>
+
+<script>
+
+/* PAGE SWITCH */
+function next(n){
+document.getElementById("page"+n).classList.add("hidden");
+document.getElementById("page"+(n+1)).classList.remove("hidden");
+
+if(n==2){ typeWriter(); }
+if(n==3){ autoPlayMusic(); }
+}
+
+/* MESSAGE */
+let text=`Hey Aishwarya 💖
+
+Happy 1 Year of our friendship ✨
+
+Tu meri best friend hi nahi,
+Tu mera baccha hai 💕
+
+Thank you for always being there 
+aaja tujhe gale laga luu 💖`;
+
+let i=0;
+
+function typeWriter(){
+let msg=document.getElementById("message");
+if(i<text.length){
+msg.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+/* MUSIC */
+let music=document.getElementById("music");
+let btn=document.getElementById("musicBtn");
+
+function toggleMusic(){
+if(music.paused){
+music.play();
+btn.innerText="Stop Music ⏹";
+}else{
+music.pause();
+btn.innerText="Play Music 🎵";
+}
+}
+
+function autoPlayMusic(){
+music.play();
+btn.innerText="Stop Music ⏹";
+}
+
+</script>
+
+</body>
+</html>
